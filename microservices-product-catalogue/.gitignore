@@ -1,0 +1,88 @@
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.iml
+.project
+.classpath
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+dist/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+.venv/
+
+# Angular
+dist/
+out/
+*.log
+.env.local
+.env.*.local
+.next/
+out/
+
+# Next.js
+.next/
+out/
+*.dev.js
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Docker
+.docker/
+
+# Git
+.git/
+
+# OS-specific
+.DS_Store
+.DS_Store?
+._*
+._.DS_Store
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

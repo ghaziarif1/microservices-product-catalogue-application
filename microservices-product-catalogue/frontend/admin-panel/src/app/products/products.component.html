@@ -1,0 +1,101 @@
+<div class="row mb-4">
+  <div class="col">
+    <h2>Products</h2>
+  </div>
+  <div class="col text-end">
+    <button class="btn btn-primary" (click)="openForm()">+ Add Product</button>
+  </div>
+</div>
+
+<div class="card" *ngIf="!loading">
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Rating</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td>#{{ product.id }}</td>
+          <td>{{ product.title }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ formatPrice(product.price) }}</td>
+          <td>{{ product.stock }}</td>
+          <td>
+            <span class="badge" [class.bg-success]="product.rating >= 4" 
+                  [class.bg-warning]="product.rating >= 3 && product.rating < 4"
+                  [class.bg-danger]="product.rating < 3">
+              ⭐ {{ product.rating }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-warning" (click)="openForm(product)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteProduct(product.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center">
+  <div class="spinner-border" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<!-- Product Form Modal -->
+<div class="modal" [style.display]="showForm ? 'block' : 'none'">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editingId ? 'Edit Product' : 'Add Product' }}</h5>
+        <button type="button" class="btn-close" (click)="closeForm()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.title">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" [(ngModel)]="formData.description"></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Price</label>
+          <input type="number" class="form-control" [(ngModel)]="formData.price">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Discount %</label>
+          <input type="number" class="form-control" [(ngModel)]="formData.discount_percentage">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.category">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Brand</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.brand">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Stock</label>
+          <input type="number" class="form-control" [(ngModel)]="formData.stock">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeForm()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="saveProduct()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Backdrop -->
+<div class="modal-backdrop fade" [class.show]="showForm" [style.display]="showForm ? 'block' : 'none'"></div>

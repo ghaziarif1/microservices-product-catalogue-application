@@ -1,0 +1,16 @@
+.modal {
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1050;
+}
+
+.modal.show {
+  display: block !important;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.btn-sm {
+  margin: 0 2px;
+}

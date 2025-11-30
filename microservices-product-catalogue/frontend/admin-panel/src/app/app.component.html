@@ -1,0 +1,50 @@
+<div *ngIf="!isAuthenticated">
+  <app-login></app-login>
+</div>
+
+<div *ngIf="isAuthenticated">
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">
+        <i class="bi bi-graph-up"></i> Product Admin Panel
+      </span>
+      <div class="d-flex align-items-center">
+        <span class="text-light me-3" *ngIf="currentUser">{{ currentUser.firstName }} {{ currentUser.lastName }}</span>
+        <button class="btn btn-outline-light" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <nav class="col-md-2 d-md-block bg-light sidebar">
+        <div class="position-sticky pt-3">
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link" [class.active]="currentPage === 'dashboard'" (click)="navigateTo('dashboard')"
+                href="#">
+                <i class="bi bi-speedometer2"></i> Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" [class.active]="currentPage === 'products'" (click)="navigateTo('products')" href="#">
+                <i class="bi bi-box"></i> Products
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" [class.active]="currentPage === 'users'" (click)="navigateTo('users')" href="#">
+                <i class="bi bi-people"></i> Users
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <main class="col-md-10 ms-sm-auto px-md-4 pt-4">
+        <app-dashboard *ngIf="currentPage === 'dashboard'"></app-dashboard>
+        <app-products *ngIf="currentPage === 'products'"></app-products>
+        <app-users *ngIf="currentPage === 'users'"></app-users>
+      </main>
+    </div>
+  </div>
+</div>
